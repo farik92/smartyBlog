@@ -1,0 +1,35 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "${APP_PORT:-8088}:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+    env_file:
+      - .env
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-blog}
+      MYSQL_USER: ${DB_USER:-blog}
+      MYSQL_PASSWORD: ${DB_PASS:-blog}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root}
+    ports:
+      - "${DB_HOST_PORT:-3307}:${DB_PORT:-3306}"
+    volumes:
+      - ./:/var/www/html
+      - db_data:/var/lib/mysql
+  sass:
+    image: michalklempa/dart-sass
+    volumes:
+      - ./public/assets/scss:/sass
+      - ./public/assets/css:/css
+    entrypoint: ["/opt/dart-sass/sass"]
+    command: --watch /sass:/css
+
+volumes:
+  db_data:

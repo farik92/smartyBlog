@@ -1,0 +1,26 @@
+@use "variables" as *;
+
+:root {
+    --color-bg: #ffffff;
+    --color-ink: #1f1c1a;
+    --color-primary: #015c60;
+    --color-muted: #6b625c;
+    --color-card: #ffffff;
+    --color-border: #efe3d8;
+    --radius-card: 14px;
+    --radius-lg: 16px;
+    --radius-pill: 20px;
+    --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.08);
+    --shadow-soft: 0 8px 16px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $font-body;
+    background: $color-bg;
+    color: $color-ink;
+}

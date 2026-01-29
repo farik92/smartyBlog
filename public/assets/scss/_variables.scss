@@ -1,0 +1,22 @@
+$font-body: Arial, Helvetica, sans-serif;
+
+$color-bg: var(--color-bg);
+$color-ink: var(--color-ink);
+$color-primary: var(--color-primary);
+$color-muted: var(--color-muted);
+$color-card: var(--color-card);
+$color-border: var(--color-border);
+
+$radius-card: var(--radius-card);
+$radius-lg: var(--radius-lg);
+$radius-pill: var(--radius-pill);
+
+$shadow-hover: var(--shadow-hover);
+$shadow-soft: var(--shadow-soft);
+
+%post-hero-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: $radius-lg;
+}

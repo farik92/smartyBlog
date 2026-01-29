@@ -1,0 +1,28 @@
+@use "variables" as *;
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.site-header {
+    background: $color-primary;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 24px;
+    text-decoration: none;
+    color: $color-card;
+}
+
+.site-footer {
+    margin-top: 48px;
+    padding: 32px 0;
+    text-align: center;
+    color: $color-card;
+    background: $color-primary;
+}
